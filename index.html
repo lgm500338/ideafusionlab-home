@@ -57,7 +57,8 @@ h1{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:-.025em;marg
 .band li svg{color:var(--mint);flex:none}
 .band li b{display:block;font-size:13.5px;letter-spacing:.08em}
 .band li span{display:block;font-size:12.5px;line-height:1.4;color:#C5CEDD}
-.feat{margin-top:16px;background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+.feat{margin-top:16px;background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:"fh combo" "fs combo" "cta combo";column-gap:28px;row-gap:6px;align-items:center}
+.feat .fh{grid-area:fh} .feat .combo{grid-area:combo} .feat .fs{grid-area:fs} .feat .cta{grid-area:cta}
 .feat .k{font-size:12.5px;font-weight:700;color:var(--yel)}
 .feat h2{font-size:24px;line-height:1.25;margin:2px 0 6px}
 .feat p{font-size:14.5px;line-height:1.7;color:#C9CDD8}
@@ -65,10 +66,10 @@ h1{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:-.025em;marg
 .combo .row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
 .chip{background:#252C40;border:1px solid #3a4054;border-radius:10px;padding:6px 12px;font-size:14.5px;font-weight:500;white-space:nowrap}
 .plus,.arrow{color:#7d8496}
-.result{border:2px dashed var(--yel);color:var(--yel);border-radius:12px;padding:6px 16px;font-weight:700;font-size:15px}
-.cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;text-decoration:none;border-radius:10px;padding:9px 14px;white-space:nowrap}
-.btn.y{background:var(--yel);color:var(--ink)} .btn.o{border:1px solid #4A526A;color:#fff} .btn:hover{filter:brightness(1.1)}
+.result{background:var(--yel);color:var(--ink);border-radius:14px;padding:10px 22px;font-weight:700;font-size:22px;letter-spacing:-.01em;box-shadow:0 0 0 4px rgba(255,200,61,.22),0 10px 30px rgba(255,200,61,.25)}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;max-width:360px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:700;text-decoration:none;border-radius:10px;padding:9px 14px;white-space:nowrap}
+.btn.y{background:var(--yel);color:var(--ink)} .btn.o{background:#fff;color:var(--ink);padding:10px 14px} .btn:hover{filter:brightness(1.1)}
 section.apps{padding:44px 0 8px}
 h2.sec{font-size:26px;line-height:1.3;letter-spacing:-.015em}
 .lead{color:var(--soft);font-size:15px;margin-top:2px}
@@ -116,9 +117,10 @@ footer p+p{margin-top:4px} footer a{color:var(--soft)}
  .band ul{gap:6px} .band li{flex-direction:column;align-items:center;text-align:center;gap:2px;border-left:0;padding-left:0}
  .band li+li{border-left:1px solid #33476A}
  .band li b{font-size:12px} .band li span{font-size:11px;padding:0 4px}
- .feat{grid-template-columns:1fr;gap:12px;padding:16px;border-radius:14px;margin-top:12px}
+ .feat{grid-template-columns:1fr;grid-template-areas:"fh" "combo" "fs" "cta";row-gap:12px;padding:16px;border-radius:14px;margin-top:12px}
+ .feat .combo{padding:6px 0 2px} .cta{max-width:none}
  .feat h2{font-size:20px} .feat p{font-size:13.5px}
- .chip{font-size:13px;padding:5px 9px} .result{font-size:14px}
+ .chip{font-size:13px;padding:5px 9px} .result{font-size:19px;padding:9px 20px}
  .btn{font-size:12.5px;padding:8px 11px}
  section.apps{padding-top:30px} h2.sec{font-size:22px}
  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -162,8 +164,10 @@ footer p+p{margin-top:4px} footer a{color:var(--soft)}
 <ul><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4a3 3 0 0 0-3 3 3 3 0 0 0-1.5 5.5A3 3 0 0 0 8 17h1.5V4z"/><path d="M14.5 4a3 3 0 0 1 3 3 3 3 0 0 1 1.5 5.5A3 3 0 0 1 16 17h-1.5V4z"/><path d="M9.5 20V17M14.5 20V17"/></svg><div><b class="lat">THINK</b><span>엉뚱한 질문 하나에서</span></div></li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><path d="M14 4h7M14 8h4"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M3 17h7"/><path d="M7 14l3 3-3 3"/></svg><div><b class="lat">MIX</b><span>서로 다른 것을 섞어 새로운 쓸모를</span></div></li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><circle cx="18.5" cy="5.5" r="1.5"/><path d="M18 15v4M16 17h4"/></svg><div><b class="lat">CREATE</b><span>누구나 바로 쓸 수 있는 앱으로</span></div></li></ul>
 </div>
 <div class="feat">
-<div><span class="k">대표 앱</span><h2>아이디어믹스랩</h2><p>단어 몇 개를 섞으면 생각지도 못한 아이디어가 나와요. 20년 동안 품어 온 생각을 1년 넘게 다듬어 만든, 아이디어믹스랩이라는 이름이 시작된 앱입니다.</p><div class="cta"><a class="btn y" href="https://mix.ideafusionlab.net">바로 해보기</a><a class="btn o" href="https://play.google.com/store/apps/details?id=net.ideafusionlab.mix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>Google Play</a><a class="btn o" href="https://apps.apple.com/kr/app/id6842408781" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 13M15 5L8 18M5 15h14"/></svg>App Store</a></div></div>
+<div class="fh"><span class="k">대표 앱</span><h2>아이디어믹스랩</h2></div>
 <div class="combo" aria-hidden="true"><div class="row"><span class="chip">4D</span><span class="plus">+</span><span class="chip">전자계산기</span><span class="plus">+</span><span class="chip">드론</span></div><span class="arrow">↓</span><span class="result">💡 돈 되는 아이디어</span></div>
+<p class="fs">단어 몇 개를 섞으면 생각지도 못한 아이디어가 나와요. 20년 동안 품어 온 생각을 1년 넘게 다듬어 만든, 아이디어믹스랩이라는 이름이 시작된 앱입니다.</p>
+<div class="cta"><a class="btn o" href="https://play.google.com/store/apps/details?id=net.ideafusionlab.mix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>Google Play</a><a class="btn o" href="https://apps.apple.com/kr/app/id6842408781" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 13M15 5L8 18M5 15h14"/></svg>App Store</a></div>
 </div>
 <section class="apps" id="apps">
 <h2 class="sec">만든 앱</h2>
